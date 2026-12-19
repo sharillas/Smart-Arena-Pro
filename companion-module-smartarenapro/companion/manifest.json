@@ -11,8 +11,7 @@
 	"bugs": "https://github.com/sharillas/Smart-Cue/issues",
 	"maintainers": [
 		{
-			"name": "Nelson Teixeira",
-			"email": "smartchoice@example.com"
+			"name": "Nelson Teixeira"
 		}
 	],
 	"runtime": {
