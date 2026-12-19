@@ -183,6 +183,17 @@ public class Cue : INotifyPropertyChanged
 
     [JsonIgnore] public string OutputText => _output == 0 ? "AUTO" : _output.ToString();
 
+    /// <summary>
+    /// Layer da grelha onde o clip vive: 0 = programa principal, 1..4 = layers de sobreposição.
+    /// Os clips de cada layer são disparados individualmente (modelo Resolume).
+    /// </summary>
+    public int Layer
+    {
+        get => _layer;
+        set { _layer = Math.Clamp(value, 0, 4); OnPropertyChanged(); }
+    }
+    private int _layer;
+
     /// <summary>Audio muted for this cue.</summary>
     [JsonIgnore]
     public bool IsAudioMuted

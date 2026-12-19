@@ -116,6 +116,40 @@ public class Playlist
         Renumber();
     }
 
+    // ===== Grelha (layers x clips) =====
+
+    /// <summary>
+    /// Clips de uma layer, pela ordem da lista. Só clips (não grupos), para a grelha.
+    /// </summary>
+    public IReadOnlyList<Cue> ClipsOn(int layer) =>
+        Cues.Where(c => !c.IsGroup && c.Layer == layer).ToList();
+
+    /// <summary>
+    /// Move um clip para outra layer, colocando-o antes do clip `before` dessa layer
+    /// (ou no fim, se `before` for null). Não altera a ordem dos outros clips.
+    /// </summary>
+    public void MoveToLayer(Cue cue, int layer, Cue? before = null)
+    {
+        if (!Cues.Contains(cue) || cue.IsGroup) return;
+        cue.Layer = layer;
+        cue.ParentId = null; // a grelha não usa grupos
+
+        Cues.Remove(cue);
+        var insertAt = before is null || !Cues.Contains(before)
+            ? LastIndexOfLayer(layer) + 1
+            : Cues.IndexOf(before);
+        Cues.Insert(Math.Clamp(insertAt, 0, Cues.Count), cue);
+        RefreshChildCounts();
+        Renumber();
+    }
+
+    private int LastIndexOfLayer(int layer)
+    {
+        for (var i = Cues.Count - 1; i >= 0; i--)
+            if (Cues[i].Layer == layer) return i;
+        return -1;
+    }
+
     // ===== Grupos / playlists =====
 
     /// <summary>
