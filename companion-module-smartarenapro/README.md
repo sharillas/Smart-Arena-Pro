@@ -1,4 +1,4 @@
-# companion-module-smartplaycue
+# companion-module-smartarenapro
 
 Módulo oficial do **Smart Arena Pro** para Bitfocus Companion / Stream Deck (OSC).
 
@@ -13,7 +13,7 @@ Módulo oficial do **Smart Arena Pro** para Bitfocus Companion / Stream Deck (OS
 
 ```bash
 npm install
-npm pack                    # gera smartplaycue-<versao>.tgz
+npm pack                    # gera smartarenapro-<versao>.tgz
 ```
 
 No Companion: definir o "Developer modules path" para a pasta que contém este

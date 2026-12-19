@@ -2,7 +2,7 @@ param([string]$OutFile = "")
 $ErrorActionPreference = "Stop"
 
 $pkg = Get-Content package.json -Raw | ConvertFrom-Json
-if ($OutFile.Length -eq 0) { $OutFile = "smartplaycue-$($pkg.version).tgz" }
+if ($OutFile.Length -eq 0) { $OutFile = "smartarenapro-$($pkg.version).tgz" }
 
 # O Companion exige que o tar tenha uma ENTRADA DE DIRETÓRIO raiz (`package/`)
 # como primeiro elemento. O `npm pack` NÃO a inclui, por isso o import falha

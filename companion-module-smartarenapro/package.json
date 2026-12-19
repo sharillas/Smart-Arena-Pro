@@ -1,5 +1,5 @@
 {
-	"name": "smartplaycue",
+	"name": "smartarenapro",
 	"version": "2.6.2",
 	"main": "main.js",
 	"type": "module",
@@ -7,7 +7,7 @@
 	"product": [
 		"Smart Arena Pro"
 	],
-	"shortname": "smartplaycue",
+	"shortname": "smartarenapro",
 	"description": "Controlo do Smart Arena Pro (video playout para palco) via OSC",
 	"keywords": [
 		"video",

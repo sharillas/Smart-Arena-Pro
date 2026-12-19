@@ -46,16 +46,16 @@ cue atual, status.
 
 | Endereço | Args | Ação |
 |---|---|---|
-| `/stageplayout/go` · `/prev` · `/next` | — | transporte |
-| `/stageplayout/pause` · `/stop` · `/panic` | — | transporte |
-| `/stageplayout/cue` | int N | tocar cue N |
-| `/stageplayout/cue/mute` | int N | mute do cue N |
-| `/stageplayout/volume` | 0–1 | volume master |
-| `/stageplayout/output` | 0/1 | abrir/fechar output |
-| `/stageplayout/mute` · `/mute/toggle` | — | mute master |
-| `/stageplayout/layer/N/show` · `/hide` · `/toggle` | — | layers (N = 1–4) |
-| `/stageplayout/layer/N/mute` · `/mute/toggle` | — | som das layers |
-| `/stageplayout/layer/N/blend` · `/blend/toggle` | 0/1 | blend Normal/Add |
+| `/smartarenapro/go` · `/prev` · `/next` | — | transporte |
+| `/smartarenapro/pause` · `/stop` · `/panic` | — | transporte |
+| `/smartarenapro/cue` | int N | tocar cue N |
+| `/smartarenapro/cue/mute` | int N | mute do cue N |
+| `/smartarenapro/volume` | 0–1 | volume master |
+| `/smartarenapro/output` | 0/1 | abrir/fechar output |
+| `/smartarenapro/mute` · `/mute/toggle` | — | mute master |
+| `/smartarenapro/layer/N/show` · `/hide` · `/toggle` | — | layers (N = 1–4) |
+| `/smartarenapro/layer/N/mute` · `/mute/toggle` | — | som das layers |
+| `/smartarenapro/layer/N/blend` · `/blend/toggle` | 0/1 | blend Normal/Add |
 
-Feedback recebido: `/smartcue/time/hh|mm|ss|total`, `/smartcue/status`,
-`/smartcue/cue/id|name`, `/smartcue/health/drops`.
+Feedback recebido: `/smartarenapro/time/hh|mm|ss|total`, `/smartarenapro/status`,
+`/smartarenapro/cue/id|name`, `/smartarenapro/health/drops`.

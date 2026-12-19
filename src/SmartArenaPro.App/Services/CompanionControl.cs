@@ -16,28 +16,28 @@ namespace SmartArenaPro.App.Services;
 ///   3. Port: 8010
 ///
 /// Comandos (Send OSC message):
-///   /stageplayout/go              → GO (avançar e tocar)
-///   /stageplayout/pause           → pausa
-///   /stageplayout/stop            → stop / fade to black
-///   /stageplayout/next            → cue seguinte
-///   /stageplayout/prev            → cue anterior
-///   /stageplayout/cue  [int]      → tocar cue N (1-based)
-///   /stageplayout/volume [0-1]    → volume master
-///   /stageplayout/output [0|1]    → abrir/fechar janela de output
-///   /stageplayout/panic           → eject all
-///   /stageplayout/layer/1/show    → mostrar camada 1 (layer flutuante)
-///   /stageplayout/layer/1/hide    → ocultar camada 1
-///   /stageplayout/layer/1/toggle  → alternar camada 1
-///   /stageplayout/layer/2/...     → idem para a camada 2
-///   /stageplayout/mute [0|1]      → mute master (sem arg = toggle)
-///   /stageplayout/mute/toggle     → toggle mute master
-///   /stageplayout/layer/1/mute [0|1]    → mute layer 1 (1 = muda)
-///   /stageplayout/layer/1/mute/toggle   → toggle mute layer 1
+///   /smartarenapro/go              → GO (avançar e tocar)
+///   /smartarenapro/pause           → pausa
+///   /smartarenapro/stop            → stop / fade to black
+///   /smartarenapro/next            → cue seguinte
+///   /smartarenapro/prev            → cue anterior
+///   /smartarenapro/cue  [int]      → tocar cue N (1-based)
+///   /smartarenapro/volume [0-1]    → volume master
+///   /smartarenapro/output [0|1]    → abrir/fechar janela de output
+///   /smartarenapro/panic           → eject all
+///   /smartarenapro/layer/1/show    → mostrar camada 1 (layer flutuante)
+///   /smartarenapro/layer/1/hide    → ocultar camada 1
+///   /smartarenapro/layer/1/toggle  → alternar camada 1
+///   /smartarenapro/layer/2/...     → idem para a camada 2
+///   /smartarenapro/mute [0|1]      → mute master (sem arg = toggle)
+///   /smartarenapro/mute/toggle     → toggle mute master
+///   /smartarenapro/layer/1/mute [0|1]    → mute layer 1 (1 = muda)
+///   /smartarenapro/layer/1/mute/toggle   → toggle mute layer 1
 ///
 /// Feedback enviado (para companion.json → FeedbackHost:FeedbackPort):
-///   /smartcue/time/hh|mm|ss       → horas/min/seg restantes (int)
-///   /smartcue/time/total          → segundos totais restantes (int)
-///   /smartcue/status              → "STANDBY" | "ON AIR" (string)
+///   /smartarenapro/time/hh|mm|ss       → horas/min/seg restantes (int)
+///   /smartarenapro/time/total          → segundos totais restantes (int)
+///   /smartarenapro/status              → "STANDBY" | "ON AIR" (string)
 /// </summary>
 public sealed class CompanionControl : IDisposable
 {
@@ -92,7 +92,7 @@ public sealed class CompanionControl : IDisposable
     /// <summary>Envia o contador de frame drops (saúde do vsync) para o Companion.</summary>
     public void SendHealth(long drops)
     {
-        Send($"/smartcue/health/drops", drops);
+        Send($"/smartarenapro/health/drops", drops);
     }
 
     /// <summary>
@@ -100,8 +100,8 @@ public sealed class CompanionControl : IDisposable
     /// </summary>
     public void SendCueInfo(int? displayId, string? name)
     {
-        Send($"/smartcue/cue/id", displayId ?? 0);
-        Send($"/smartcue/cue/name", name ?? "");
+        Send($"/smartarenapro/cue/id", displayId ?? 0);
+        Send($"/smartarenapro/cue/name", name ?? "");
     }
 
     /// <summary>
@@ -112,11 +112,11 @@ public sealed class CompanionControl : IDisposable
         var hh = remaining?.Hours ?? 0;
         var mm = remaining?.Minutes ?? 0;
         var ss = remaining?.Seconds ?? 0;
-        Send($"/smartcue/time/hh", hh);
-        Send($"/smartcue/time/mm", mm);
-        Send($"/smartcue/time/ss", ss);
-        Send($"/smartcue/time/total", remaining is { } r ? (int)r.TotalSeconds : 0);
-        Send($"/smartcue/status", status);
+        Send($"/smartarenapro/time/hh", hh);
+        Send($"/smartarenapro/time/mm", mm);
+        Send($"/smartarenapro/time/ss", ss);
+        Send($"/smartarenapro/time/total", remaining is { } r ? (int)r.TotalSeconds : 0);
+        Send($"/smartarenapro/status", status);
     }
 
     private void Send(string address, object value)
@@ -189,8 +189,14 @@ public sealed class CompanionControl : IDisposable
     {
         address = address.ToLowerInvariant().TrimEnd('/');
 
-        // Camadas flutuantes: /stageplayout/layer/{1|2}/{show|hide|toggle|mute|mute/toggle}
-        if (address.StartsWith("/stageplayout/layer/"))
+        // Compatibilidade: o prefixo antigo /smartarenapro/ continua a funcionar
+        // (botoes do Companion ja configurados). O prefixo oficial e /smartarenapro/.
+        const string LegacyPrefix = "/stageplayout";
+        if (address == LegacyPrefix || address.StartsWith(LegacyPrefix + "/"))
+            address = "/smartarenapro" + address[LegacyPrefix.Length..];
+
+        // Camadas flutuantes: /smartarenapro/layer/{1|2}/{show|hide|toggle|mute|mute/toggle}
+        if (address.StartsWith("/smartarenapro/layer/"))
         {
             var parts = address.Split('/'); // ["", stageplayout, layer, N, ação, (toggle)]
             if (parts.Length >= 5 && int.TryParse(parts[3], out var layer))
@@ -220,46 +226,46 @@ public sealed class CompanionControl : IDisposable
 
         switch (address)
         {
-            case "/stageplayout/go":
+            case "/smartarenapro/go":
                 GoRequested?.Invoke(this, EventArgs.Empty);
                 break;
-            case "/stageplayout/pause":
+            case "/smartarenapro/pause":
                 PauseRequested?.Invoke(this, EventArgs.Empty);
                 break;
-            case "/stageplayout/stop":
+            case "/smartarenapro/stop":
                 StopRequested?.Invoke(this, EventArgs.Empty);
                 break;
-            case "/stageplayout/mute":
+            case "/smartarenapro/mute":
                 if (args.Length > 0 && ToInt(args[0], out var mm))
                     MasterMuteRequested?.Invoke(this, mm != 0);
                 else
                     MasterMuteToggleRequested?.Invoke(this, EventArgs.Empty);
                 break;
-            case "/stageplayout/mute/toggle":
+            case "/smartarenapro/mute/toggle":
                 MasterMuteToggleRequested?.Invoke(this, EventArgs.Empty);
                 break;
-            case "/stageplayout/next":
+            case "/smartarenapro/next":
                 NextRequested?.Invoke(this, EventArgs.Empty);
                 break;
-            case "/stageplayout/prev":
+            case "/smartarenapro/prev":
                 PreviousRequested?.Invoke(this, EventArgs.Empty);
                 break;
-            case "/stageplayout/cue":
+            case "/smartarenapro/cue":
                 if (args.Length > 0 && ToInt(args[0], out var n))
                     PlayCueRequested?.Invoke(this, n);
                 break;
-            case "/stageplayout/cue/mute":
+            case "/smartarenapro/cue/mute":
                 if (args.Length > 0 && ToInt(args[0], out var cm))
                     CueMuteToggleRequested?.Invoke(this, cm);
                 break;
-            case "/stageplayout/panic":
+            case "/smartarenapro/panic":
                 PanicRequested?.Invoke(this, EventArgs.Empty);
                 break;
-            case "/stageplayout/volume":
+            case "/smartarenapro/volume":
                 if (args.Length > 0 && ToDouble(args[0], out var v))
                     VolumeRequested?.Invoke(this, v > 1.0 ? v / 100.0 : v);
                 break;
-            case "/stageplayout/output":
+            case "/smartarenapro/output":
                 var open = args.Length == 0 || (ToInt(args[0], out var o) && o != 0);
                 OutputRequested?.Invoke(this, open);
                 break;

@@ -23,9 +23,17 @@ Repositório: [sharillas/Smart-Cue](https://github.com/sharillas/Smart-Cue)
 
 ## Screenshots
 
-### Janela principal
+### Lista de cues
 
-![Smart Arena Pro - Janela principal](screenshots/main-window.png)
+![Smart Arena Pro - Lista de cues](screenshots/main-window.png)
+
+### Em antena, com camada a compor sobre o clip
+
+![Smart Arena Pro - Em antena](screenshots/main-window-playing.png)
+
+### Definições de saída (ecrã e taxa de atualização)
+
+![Smart Arena Pro - Definições de saída](screenshots/main-window-settings.png)
 
 ---
 
@@ -80,26 +88,32 @@ e estão dentro do repo, mas não fazem parte da app principal.
 ## Companion / OSC
 
 - OSC listen port: **8010**
-- OSC feedback port: **8011** (remaining time: `/smartcue/time/hh|mm|ss`)
+- OSC feedback port: **8011** (remaining time: `/smartarenapro/time/hh|mm|ss`)
 - Feedback target is configurable in **`companion.json`** (created next to the exe on
   first run): set `FeedbackHost` to the IP of the machine running Companion
-- Módulo: `companion-module-smartplaycue/`. Na release: **`Companion-Module-SmartArenaPro-v<versão>.tgz`**
+- Módulo: `companion-module-smartarenapro/`. Na release: **`Companion-Module-SmartArenaPro-v<versão>.tgz`**
   (único ficheiro do módulo; importar no Companion e reiniciar; aparece como
   "Smart Arena Pro" em Connections → Add connection).
   Segue as convenções oficiais do Companion (`companion/manifest.json` + `companion/HELP.md`).
   Nota: o módulo é **MIT** por requisito do ecossistema Companion; a aplicação
   Smart Arena Pro em si é proprietária (All Rights Reserved).
 
-## Compatibilidade com setups existentes
+## Compatibilidade e migração
 
-A mudança de nome para **Smart Arena Pro** não altera os identificadores que os shows usam:
+A app passou a chamar-se Smart Arena Pro. Os identificadores técnicos mudaram com
+migração automática, para não partir shows existentes:
 
-- Endereços OSC continuam com o prefixo `/stageplayout/` (ex.: `/stageplayout/go`),
-  para os botões do Companion e do Stream Deck não partirem.
-- Os projetos continuam a usar a extensão `.stageplayout.json`.
-- A pasta de dados continua em `%APPDATA%\SmartPlayCue\` (estado guardado da app).
-- O `id` do módulo Companion continua `smartplaycue`, para os botões existentes continuarem ligados.
-- O AppId do instalador é o mesmo, por isso as atualizações substituem a versão anterior.
+- **OSC:** o prefixo oficial é `/smartarenapro/` (ex.: `/smartarenapro/go`). O antigo
+  `/stageplayout/` continua aceite, por isso os botões do Companion e do Stream Deck
+  já configurados funcionam sem alterações.
+- **Projetos:** o formato novo é `.smartarena.json`. Os projetos `.stageplayout.json`
+  continuam a abrir, e o auto-backup segue a extensão do ficheiro.
+- **Definições:** a pasta de dados passou a `%APPDATA%\SmartArenaPro\`. Se ainda não
+  existir, a app lê as definições da pasta antiga `%APPDATA%\SmartPlayCue\`.
+- **Companion:** o módulo passou a ter o id `smartarenapro`. Como o Companion associa
+  os botões ao id da ligação, é preciso adicionar o módulo novo e reatribuir os botões.
+  O módulo antigo pode ser removido depois.
+- **Instalador:** o AppId é o mesmo, por isso a atualização substitui a versão anterior.
 
 ## Tests
 

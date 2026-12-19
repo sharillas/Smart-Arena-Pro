@@ -6,13 +6,13 @@ using Microsoft.Win32.SafeHandles;
 namespace SmartArenaPro.App;
 
 /// <summary>
-/// Registo de crashes: %TEMP%\stageplayout_crash.log (+ minidump em crashes fatais).
+/// Registo de crashes: %TEMP%\smartarenapro_crash.log (+ minidump em crashes fatais).
 /// Nunca lança exceções — o log é a última linha de defesa num live event.
 /// </summary>
 public static class CrashLog
 {
     private static readonly string LogPath =
-        Path.Combine(Path.GetTempPath(), "stageplayout_crash.log");
+        Path.Combine(Path.GetTempPath(), "smartarenapro_crash.log");
     private static readonly object Sync = new();
     private const long MaxBytes = 512 * 1024;
 
@@ -41,7 +41,7 @@ public static class CrashLog
     }
 
     /// <summary>
-    /// Escreve um minidump (%TEMP%\stageplayout_crash_*.dmp) para diagnóstico
+    /// Escreve um minidump (%TEMP%\smartarenapro_crash_*.dmp) para diagnóstico
     /// de crashes fatais (nativos incluídos) — pós-mortem com WinDbg/VS.
     /// </summary>
     public static void WriteDump(Exception ex)
@@ -49,7 +49,7 @@ public static class CrashLog
         try
         {
             var path = Path.Combine(Path.GetTempPath(),
-                $"stageplayout_crash_{DateTime.Now:yyyyMMdd-HHmmss}.dmp");
+                $"smartarenapro_crash_{DateTime.Now:yyyyMMdd-HHmmss}.dmp");
             using var fs = new FileStream(path, FileMode.Create, FileAccess.Write);
             using var proc = Process.GetCurrentProcess();
             var ok = MiniDumpWriteDump(proc.Handle, (uint)proc.Id,

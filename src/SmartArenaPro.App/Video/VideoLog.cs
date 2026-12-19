@@ -2,11 +2,11 @@ using System.IO;
 
 namespace SmartArenaPro.App.Video;
 
-/// <summary>Log de diagnóstico para %TEMP%\stageplayout_video.log (com rotação).</summary>
+/// <summary>Log de diagnóstico para %TEMP%\smartarenapro_video.log (com rotação).</summary>
 public static class VideoLog
 {
     private static readonly string LogPath =
-        Path.Combine(Path.GetTempPath(), "stageplayout_video.log");
+        Path.Combine(Path.GetTempPath(), "smartarenapro_video.log");
     private static readonly object Sync = new();
     private const long MaxBytes = 2 * 1024 * 1024;
 

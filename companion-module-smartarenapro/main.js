@@ -62,19 +62,19 @@ class SmartArenaProInstance extends InstanceBase {
 				name: 'GO',
 				description: 'Avança para o próximo cue (toca)',
 				options: [],
-				callback: () => this.sendOsc('/stageplayout/go'),
+				callback: () => this.sendOsc('/smartarenapro/go'),
 			},
 			prev: {
 				name: 'Previous cue',
 				description: 'Volta ao cue anterior',
 				options: [],
-				callback: () => this.sendOsc('/stageplayout/prev'),
+				callback: () => this.sendOsc('/smartarenapro/prev'),
 			},
 			pause: {
 				name: 'Pause / resume',
 				description: 'Alterna pausa/resume do cue no ar',
 				options: [],
-				callback: () => this.sendOsc('/stageplayout/pause'),
+				callback: () => this.sendOsc('/smartarenapro/pause'),
 			},
 			playCue: {
 				name: 'Play cue',
@@ -89,13 +89,13 @@ class SmartArenaProInstance extends InstanceBase {
 						max: 999,
 					},
 				],
-				callback: (action) => this.sendOsc('/stageplayout/cue', action.options.cueNumber),
+				callback: (action) => this.sendOsc('/smartarenapro/cue', action.options.cueNumber),
 			},
 			stopCue: {
 				name: 'Stop cue',
 				description: 'Para a cue em reprodução (fade to black)',
 				options: [],
-				callback: () => this.sendOsc('/stageplayout/stop'),
+				callback: () => this.sendOsc('/smartarenapro/stop'),
 			},
 			muteCue: {
 				name: 'Mute cue audio',
@@ -110,13 +110,13 @@ class SmartArenaProInstance extends InstanceBase {
 						max: 999,
 					},
 				],
-				callback: (action) => this.sendOsc('/stageplayout/cue/mute', action.options.cueNumber),
+				callback: (action) => this.sendOsc('/smartarenapro/cue/mute', action.options.cueNumber),
 			},
 			masterMute: {
 				name: 'Master mute on/off',
 				description: 'Muta/desmuta o volume master',
 				options: [],
-				callback: () => this.sendOsc('/stageplayout/mute/toggle'),
+				callback: () => this.sendOsc('/smartarenapro/mute/toggle'),
 			},
 			volume: {
 				name: 'Master volume',
@@ -131,7 +131,7 @@ class SmartArenaProInstance extends InstanceBase {
 						max: 100,
 					},
 				],
-				callback: (action) => this.sendOsc('/stageplayout/volume', action.options.volume / 100),
+				callback: (action) => this.sendOsc('/smartarenapro/volume', action.options.volume / 100),
 			},
 			output: {
 				name: 'Output window on/off',
@@ -148,7 +148,7 @@ class SmartArenaProInstance extends InstanceBase {
 						],
 					},
 				],
-				callback: (action) => this.sendOsc('/stageplayout/output', Number(action.options.state)),
+				callback: (action) => this.sendOsc('/smartarenapro/output', Number(action.options.state)),
 			},
 			layerShow: {
 				name: 'Layer show/hide/toggle',
@@ -177,7 +177,7 @@ class SmartArenaProInstance extends InstanceBase {
 					},
 				],
 				callback: (action) =>
-					this.sendOsc(`/stageplayout/layer/${action.options.layer}/${action.options.action}`),
+					this.sendOsc(`/smartarenapro/layer/${action.options.layer}/${action.options.action}`),
 			},
 			layerMute: {
 				name: 'Layer mute toggle',
@@ -194,7 +194,7 @@ class SmartArenaProInstance extends InstanceBase {
 						],
 					},
 				],
-				callback: (action) => this.sendOsc(`/stageplayout/layer/${action.options.layer}/mute/toggle`),
+				callback: (action) => this.sendOsc(`/smartarenapro/layer/${action.options.layer}/mute/toggle`),
 			},
 			layerBlend: {
 				name: 'Layer blend mode',
@@ -221,13 +221,13 @@ class SmartArenaProInstance extends InstanceBase {
 						],
 					},
 				],
-				callback: (action) => this.sendOsc(`/stageplayout/layer/${action.options.layer}/blend`, Number(action.options.mode)),
+				callback: (action) => this.sendOsc(`/smartarenapro/layer/${action.options.layer}/blend`, Number(action.options.mode)),
 			},
 			panic: {
 				name: 'PANIC - eject all',
 				description: 'Ejecta todas as cues (botão de pânico)',
 				options: [],
-				callback: () => this.sendOsc('/stageplayout/panic'),
+				callback: () => this.sendOsc('/smartarenapro/panic'),
 			},
 		})
 
@@ -302,35 +302,35 @@ class SmartArenaProInstance extends InstanceBase {
 	handleOsc(address, args) {
 		const num = (i) => (typeof args[i] === 'number' ? args[i] : 0)
 		switch (address.toLowerCase()) {
-			case '/smartcue/time/hh':
+			case '/smartarenapro/time/hh':
 				this.vars.hh = Math.floor(num(0))
 				this.setVariableValues({ hh: this.vars.hh })
 				break
-			case '/smartcue/time/mm':
+			case '/smartarenapro/time/mm':
 				this.vars.mm = Math.floor(num(0))
 				this.setVariableValues({ mm: this.vars.mm })
 				break
-			case '/smartcue/time/ss':
+			case '/smartarenapro/time/ss':
 				this.vars.ss = Math.floor(num(0))
 				this.setVariableValues({ ss: this.vars.ss })
 				break
-			case '/smartcue/time/total':
+			case '/smartarenapro/time/total':
 				this.vars.total = Math.floor(num(0))
 				this.setVariableValues({ total: this.vars.total })
 				break
-			case '/smartcue/status':
+			case '/smartarenapro/status':
 				this.vars.status = typeof args[0] === 'string' ? args[0] : ''
 				this.setVariableValues({ status: this.vars.status })
 				break
-			case '/smartcue/cue/id':
+			case '/smartarenapro/cue/id':
 				this.vars.cueId = Math.floor(num(0))
 				this.setVariableValues({ cueId: this.vars.cueId })
 				break
-			case '/smartcue/cue/name':
+			case '/smartarenapro/cue/name':
 				this.vars.cueName = typeof args[0] === 'string' ? args[0] : ''
 				this.setVariableValues({ cueName: this.vars.cueName })
 				break
-			case '/smartcue/health/drops':
+			case '/smartarenapro/health/drops':
 				this.vars.drops = Math.floor(num(0))
 				this.setVariableValues({ drops: this.vars.drops })
 				break

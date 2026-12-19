@@ -7,8 +7,8 @@ public class OscUdpTests
     [Fact]
     public void Pack_Unpack_Int()
     {
-        var m = OscUdp.Unpack(OscUdp.Pack("/stageplayout/cue", 3)).Single();
-        Assert.Equal("/stageplayout/cue", m.Address);
+        var m = OscUdp.Unpack(OscUdp.Pack("/smartarenapro/cue", 3)).Single();
+        Assert.Equal("/smartarenapro/cue", m.Address);
         Assert.Single(m.Args);
         Assert.Equal(3, Assert.IsType<int>(m.Args[0]));
     }
@@ -16,17 +16,17 @@ public class OscUdpTests
     [Fact]
     public void Pack_Unpack_NoArgs_Has_Empty_TypeTag()
     {
-        var data = OscUdp.Pack("/stageplayout/go");
+        var data = OscUdp.Pack("/smartarenapro/go");
         var m = OscUdp.Unpack(data).Single();
-        Assert.Equal("/stageplayout/go", m.Address);
+        Assert.Equal("/smartarenapro/go", m.Address);
         Assert.Empty(m.Args);
     }
 
     [Fact]
     public void Address_Multiple_Of_Four_Is_Terminated()
     {
-        // "/stageplayout/go" tem 16 chars (múltiplo de 4) — exige \0 terminador
-        var data = OscUdp.Pack("/stageplayout/go");
+        // "/smartarenapro/g" tem 16 chars (múltiplo de 4) — exige \0 terminador
+        var data = OscUdp.Pack("/smartarenapro/g");
         Assert.Equal((byte)'/', data[0]);
         Assert.Equal((byte)0, data[16]); // terminador logo após o endereço
     }
@@ -89,11 +89,11 @@ public class OscUdpTests
     {
         // senders antigos/imperfeitos podem omitir a type tag
         var data = new List<byte>();
-        data.AddRange(System.Text.Encoding.UTF8.GetBytes("/smartcue/status"));
-        for (var i = 0; i < 4 - ("/smartcue/status".Length % 4); i++) data.Add(0);
+        data.AddRange(System.Text.Encoding.UTF8.GetBytes("/smartarenapro/status"));
+        for (var i = 0; i < 4 - ("/smartarenapro/status".Length % 4); i++) data.Add(0);
 
         var m = OscUdp.Unpack(data.ToArray()).Single();
-        Assert.Equal("/smartcue/status", m.Address);
+        Assert.Equal("/smartarenapro/status", m.Address);
         Assert.Empty(m.Args);
     }
 

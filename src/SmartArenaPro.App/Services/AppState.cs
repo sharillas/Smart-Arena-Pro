@@ -19,14 +19,21 @@ public class AppState
     private static string Path =>
         System.IO.Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "SmartArenaPro", "appstate.json");
+
+    // Pasta usada pela versao anterior (Smart Play Cue). Lida apenas como migracao.
+    private static string LegacyPath =>
+        System.IO.Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "SmartPlayCue", "appstate.json");
 
     public static AppState Load()
     {
         try
         {
-            if (!File.Exists(Path)) return new AppState();
-            return JsonSerializer.Deserialize<AppState>(File.ReadAllText(Path)) ?? new AppState();
+            var source = File.Exists(Path) ? Path : LegacyPath;
+            if (!File.Exists(source)) return new AppState();
+            return JsonSerializer.Deserialize<AppState>(File.ReadAllText(source)) ?? new AppState();
         }
         catch
         {

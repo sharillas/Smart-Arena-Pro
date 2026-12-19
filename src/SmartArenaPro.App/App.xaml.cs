@@ -40,7 +40,8 @@ public partial class App : Application
 
         // arranque desatendido: SmartArenaPro.exe show.stageplayout.json --output --autoplay
         var projArg = e.Args.FirstOrDefault(a =>
-            a.EndsWith(".stageplayout.json", StringComparison.OrdinalIgnoreCase));
+            (a.EndsWith(".smartarena.json", StringComparison.OrdinalIgnoreCase) ||
+             a.EndsWith(".stageplayout.json", StringComparison.OrdinalIgnoreCase)));
         if (projArg is not null && File.Exists(projArg))
             StartupProject = Path.GetFullPath(projArg);
 
@@ -80,7 +81,7 @@ public partial class App : Application
             var result = MessageBox.Show(
                 "Erro inesperado:\n\n" +
                 $"{ex.Message}\n\n" +
-                "Continuar mantém o show no ar (detalhes em %TEMP%\\stageplayout_crash.log).\n" +
+                "Continuar mantém o show no ar (detalhes em %TEMP%\\smartarenapro_crash.log).\n" +
                 "Fechar termina a aplicação.",
                 "Smart Arena Pro — erro", MessageBoxButton.OKCancel, MessageBoxImage.Error);
             if (result != MessageBoxResult.OK)

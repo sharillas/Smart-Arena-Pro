@@ -56,11 +56,11 @@ jobs:
 
       - name: Pack módulo Companion (compatível com o import)
         shell: pwsh
-        working-directory: companion-module-smartplaycue
+        working-directory: companion-module-smartarenapro
         run: |
           ./build-pack.ps1
           $ver = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          Copy-Item "smartplaycue-$ver.tgz" "Companion-Module-SmartArenaPro-v$ver.tgz"
+          Copy-Item "smartarenapro-$ver.tgz" "Companion-Module-SmartArenaPro-v$ver.tgz"
 
       - name: Instalador Inno Setup (opcional)
         shell: pwsh
@@ -102,7 +102,7 @@ jobs:
           files: |
             release-assets/SmartArenaPro-win64.zip
             dist/SmartArenaPro-Setup-*.exe
-            companion-module-smartplaycue/Companion-Module-SmartArenaPro-v*.tgz
+            companion-module-smartarenapro/Companion-Module-SmartArenaPro-v*.tgz
           generate_release_notes: true
 
       - name: Limpar tgz duplicados (so fica o atual)
@@ -111,7 +111,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           $headers = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; "User-Agent" = "ci" }
-          $keep = (Get-ChildItem companion-module-smartplaycue -Filter "Companion-Module-SmartArenaPro-v*.tgz" | Select-Object -First 1).Name
+          $keep = (Get-ChildItem companion-module-smartarenapro -Filter "Companion-Module-SmartArenaPro-v*.tgz" | Select-Object -First 1).Name
           try {
             $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases/tags/$env:GITHUB_REF_NAME" -Headers $headers
             foreach ($a in $rel.assets) {

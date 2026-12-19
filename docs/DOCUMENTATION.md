@@ -80,7 +80,7 @@ SmartArenaPro.sln
     │   ├── CompositorHost.cs   → HwndHost do swapchain na OutputWindow
     │   ├── FFmpegNatives.cs    → DllImportResolver nome→versão (avformat → avformat-62.dll)
     │   ├── MediaInfoReader.cs  → metadata leve (só headers)
-    │   └── VideoLog.cs         → diagnóstico %TEMP%\stageplayout_video.log
+    │   └── VideoLog.cs         → diagnóstico %TEMP%\smartarenapro_video.log
     ├── Services/
     │   ├── CompanionControl.cs → OSC server UDP :8010 (implementação própria, sem Rug.Osc)
     │   ├── CompanionConfig.cs  → companion.json (portas + IP do feedback)
@@ -188,7 +188,7 @@ SmartArenaPro.exe "C:\shows\natal.stageplayout.json" --selftest
 O projeto é carregado no arranque (playlist + presets de output + layers).
 `--output` abre a janela de output; `--autoplay` toca o 1.º cue (kiosk desatendido);
 `--selftest` toca todos os cues e layers automaticamente e termina com exit code
-0 (OK) / 1 (falhas) — relatório em `%TEMP%\stageplayout_selftest.log`.
+0 (OK) / 1 (falhas) — relatório em `%TEMP%\smartarenapro_selftest.log`.
 
 ### Show mode (Ctrl+L)
 
@@ -210,35 +210,35 @@ No Companion: ligação "Generic OSC" → IP da máquina → port 8010.
 
 | Endereço | Args | Ação |
 |---|---|---|
-| `/stageplayout/go` | — | GO (próximo cue) |
-| `/stageplayout/prev` | — | cue anterior |
-| `/stageplayout/next` | — | cue seguinte |
-| `/stageplayout/pause` | — | pausa/resume |
-| `/stageplayout/stop` | — | stop (fade) |
-| `/stageplayout/panic` | — | eject all |
-| `/stageplayout/cue` | int N | tocar cue N (1-based) |
-| `/stageplayout/cue/mute` | int N | toggle mute do cue N |
-| `/stageplayout/volume` | 0–1 | volume master |
-| `/stageplayout/output` | 0/1 | abrir/fechar output |
-| `/stageplayout/mute` | 0/1 *(vazio=toggle)* | mute master |
-| `/stageplayout/mute/toggle` | — | toggle mute master |
-| `/stageplayout/layer/1/show` · `/hide` · `/toggle` | — | layer 1 |
-| `/stageplayout/layer/2/show` · `/hide` · `/toggle` | — | layer 2 |
-| `/stageplayout/layer/1/mute` | 0/1 | mute layer (1=muda) |
-| `/stageplayout/layer/1/mute/toggle` | — | toggle mute layer 1 |
-| `/stageplayout/layer/1/blend` | 0/1 | blend da layer (1 = Add aditivo) |
-| `/stageplayout/layer/1/blend/toggle` | — | toggle blend da layer 1 |
+| `/smartarenapro/go` | — | GO (próximo cue) |
+| `/smartarenapro/prev` | — | cue anterior |
+| `/smartarenapro/next` | — | cue seguinte |
+| `/smartarenapro/pause` | — | pausa/resume |
+| `/smartarenapro/stop` | — | stop (fade) |
+| `/smartarenapro/panic` | — | eject all |
+| `/smartarenapro/cue` | int N | tocar cue N (1-based) |
+| `/smartarenapro/cue/mute` | int N | toggle mute do cue N |
+| `/smartarenapro/volume` | 0–1 | volume master |
+| `/smartarenapro/output` | 0/1 | abrir/fechar output |
+| `/smartarenapro/mute` | 0/1 *(vazio=toggle)* | mute master |
+| `/smartarenapro/mute/toggle` | — | toggle mute master |
+| `/smartarenapro/layer/1/show` · `/hide` · `/toggle` | — | layer 1 |
+| `/smartarenapro/layer/2/show` · `/hide` · `/toggle` | — | layer 2 |
+| `/smartarenapro/layer/1/mute` | 0/1 | mute layer (1=muda) |
+| `/smartarenapro/layer/1/mute/toggle` | — | toggle mute layer 1 |
+| `/smartarenapro/layer/1/blend` | 0/1 | blend da layer (1 = Add aditivo) |
+| `/smartarenapro/layer/1/blend/toggle` | — | toggle blend da layer 1 |
 
 **Feedback** (enviado para `FeedbackHost:FeedbackPort` do `companion.json`, defaults 127.0.0.1:8011):
 
 | Endereço | Tipo | Valor |
 |---|---|---|
-| `/smartcue/time/hh` · `/mm` · `/ss` | int | tempo restante (horas/min/seg) |
-| `/smartcue/time/total` | int | segundos totais restantes |
-| `/smartcue/status` | string | `STANDBY` ou `ON AIR` |
-| `/smartcue/cue/id` | int | número do cue no ar (0 = nenhum) |
-| `/smartcue/cue/name` | string | nome do cue no ar |
-| `/smartcue/health/drops` | int | frames de vsync perdidos (saúde do output) |
+| `/smartarenapro/time/hh` · `/mm` · `/ss` | int | tempo restante (horas/min/seg) |
+| `/smartarenapro/time/total` | int | segundos totais restantes |
+| `/smartarenapro/status` | string | `STANDBY` ou `ON AIR` |
+| `/smartarenapro/cue/id` | int | número do cue no ar (0 = nenhum) |
+| `/smartarenapro/cue/name` | string | nome do cue no ar |
+| `/smartarenapro/health/drops` | int | frames de vsync perdidos (saúde do output) |
 
 Se o Companion correr noutra máquina, definir `FeedbackHost` no `companion.json`
 para o IP dessa máquina.
@@ -295,7 +295,7 @@ dotnet test SmartArenaPro.sln -c Release
 .\publish.ps1     # -> publish\ + dist\SmartArenaPro-Setup-<versao>.exe
 
 # módulo Companion (tgz para instalação manual no Bitfocus Companion)
-npm pack          # em companion-module-smartplaycue\
+npm pack          # em companion-module-smartarenapro\
 # via oficial do ecossistema (valida manifest + licencas):
 # yarn companion-module-build
 ```
@@ -359,7 +359,7 @@ Registo honesto dos bugs encontrados (para referência futura):
     no `PreloadNext()` do MainWindow. *Lição: removido — uma fonte de verdade.*
 17. **Robustez em live events (2.2.0)**: exceção na UI thread matava a app
     silenciosamente. *Lição: `DispatcherUnhandledException` + `AppDomain` +
-    `TaskScheduler` com log em `%TEMP%\stageplayout_crash.log`; diálogo
+    `TaskScheduler` com log em `%TEMP%\smartarenapro_crash.log`; diálogo
     "continuar/fechar" na UI thread, motor de vídeo (threads próprias) continua.*
 18. **Playlists grandes arrancavam N decoders FFmpeg em paralelo** (thumbnails).
     *Lição: `SemaphoreSlim(3)` na extração de thumbnails.*

@@ -279,7 +279,7 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// --selftest: verificação automatizada pré-show. Escreve o relatório em
-    /// %TEMP%\stageplayout_selftest.log e termina com exit code 0 (OK) ou 1 (falha).
+    /// %TEMP%\smartarenapro_selftest.log e termina com exit code 0 (OK) ou 1 (falha).
     /// </summary>
     private async void RunSelfTest(string? projectPath)
     {
@@ -366,7 +366,7 @@ public partial class MainWindow : Window
         try
         {
             File.WriteAllLines(
-                Path.Combine(Path.GetTempPath(), "stageplayout_selftest.log"), log);
+                Path.Combine(Path.GetTempPath(), "smartarenapro_selftest.log"), log);
         }
         catch { }
         Dispatcher.BeginInvoke(() => Application.Current.Shutdown(failures == 0 ? 0 : 1));
@@ -889,9 +889,9 @@ public partial class MainWindow : Window
     {
         var dlg = new SaveFileDialog
         {
-            Filter = "Smart Arena Pro project|*.stageplayout.json",
-            DefaultExt = ".stageplayout.json",
-            FileName = "show.stageplayout.json",
+            Filter = "Smart Arena Pro project|*.smartarena.json;*.stageplayout.json",
+            DefaultExt = ".smartarena.json",
+            FileName = "show.smartarena.json",
             Title = "Guardar projeto"
         };
         if (dlg.ShowDialog(this) != true) return false;
@@ -926,7 +926,7 @@ public partial class MainWindow : Window
     {
         var dlg = new OpenFileDialog
         {
-            Filter = "Smart Arena Pro project|*.stageplayout.json",
+            Filter = "Smart Arena Pro project|*.smartarena.json;*.stageplayout.json",
             Title = "Abrir projeto"
         };
         if (dlg.ShowDialog(this) == true)
