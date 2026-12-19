@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Smart Play Cue uses the following open-source components:
+Smart Arena Pro uses the following open-source components:
 
 | Component | License | Usage |
 |---|---|---|
@@ -15,5 +15,5 @@ FFmpeg is used as dynamically linked, unmodified separate libraries
 (`thirdparty/FFmpeg/*.dll`). Source and build details are available via the
 links above.
 
-Smart Play Cue itself is **proprietary** — see [LICENSE](LICENSE).
+Smart Arena Pro itself is **proprietary** — see [LICENSE](LICENSE).
 Copyright © 2026 Nelson Teixeira, SmartChoice. All Rights Reserved.

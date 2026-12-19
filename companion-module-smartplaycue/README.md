@@ -1,6 +1,6 @@
 # companion-module-smartplaycue
 
-Módulo oficial do **Smart Play Cue** para Bitfocus Companion / Stream Deck (OSC).
+Módulo oficial do **Smart Arena Pro** para Bitfocus Companion / Stream Deck (OSC).
 
 ## Estrutura
 
@@ -32,5 +32,5 @@ yarn companion-module-check   # validação apenas
 ## Licença
 
 Este módulo é MIT (requisito do ecossistema Companion — o source de módulos
-oficiais é sempre MIT). A aplicação Smart Play Cue em si é proprietária
+oficiais é sempre MIT). A aplicação Smart Arena Pro em si é proprietária
 (All Rights Reserved, ver LICENSE na raiz do repo) — são artefactos distintos.

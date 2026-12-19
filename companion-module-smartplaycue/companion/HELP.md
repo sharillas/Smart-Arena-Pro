@@ -1,13 +1,13 @@
-# Smart Play Cue
+# Smart Arena Pro
 
-Controlo do **Smart Play Cue** (video playout para palco) via OSC.
+Controlo do **Smart Arena Pro** (video playout para palco) via OSC.
 
 ## Configuração
 
 | Campo | Default | Descrição |
 |---|---|---|
-| Smart Play Cue IP (send) | `127.0.0.1` | IP da máquina onde corre o Smart Play Cue |
-| Smart Play Cue Port (send) | `8010` | Porta OSC de comandos da app |
+| Smart Arena Pro IP (send) | `127.0.0.1` | IP da máquina onde corre o Smart Arena Pro |
+| Smart Arena Pro Port (send) | `8010` | Porta OSC de comandos da app |
 | Listen Port (receive time) | `8011` | Porta local que recebe o feedback (tempo restante) |
 
 Na app, o feedback é enviado para o host/porta definidos em `companion.json`

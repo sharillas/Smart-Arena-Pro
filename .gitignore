@@ -31,3 +31,5 @@ installer/redist/
 # Projeto antigo (preservado localmente + branch legacy no GitHub)
 SmartPlayer_old_Project/
 
+# Projeto VIDEOHOST-PLAYER (repo separado, so local aqui)
+VIDEOHOST-PLAYER/

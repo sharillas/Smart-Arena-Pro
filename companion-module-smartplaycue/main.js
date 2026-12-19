@@ -45,7 +45,7 @@ const OSC_UNPACK = (msg) => {
 	return { address, args }
 }
 
-class SmartCueInstance extends InstanceBase {
+class SmartArenaProInstance extends InstanceBase {
 	constructor(internal) {
 		super(internal)
 		this.socket = null
@@ -355,14 +355,14 @@ class SmartCueInstance extends InstanceBase {
 			{
 				type: 'textinput',
 				id: 'host',
-				label: 'Smart Play Cue IP (send)',
+				label: 'Smart Arena Pro IP (send)',
 				default: '127.0.0.1',
 				width: 6,
 			},
 			{
 				type: 'number',
 				id: 'port',
-				label: 'Smart Play Cue Port (send)',
+				label: 'Smart Arena Pro Port (send)',
 				default: 8010,
 				min: 1,
 				max: 65535,
@@ -392,4 +392,4 @@ class SmartCueInstance extends InstanceBase {
 	}
 }
 
-runEntrypoint(SmartCueInstance, [])
+runEntrypoint(SmartArenaProInstance, [])

@@ -1,4 +1,4 @@
-# Smart Play Cue — Documentação Completa
+# Smart Arena Pro — Documentação Completa
 
 **Software de playout de vídeo para eventos ao vivo** — minimalista, dark mode azul escuro, nativo Windows.
 Desenvolvido por SmartChoice. Versão 2.6.3.
@@ -22,7 +22,7 @@ Desenvolvido por SmartChoice. Versão 2.6.3.
 
 ## 1. Visão geral
 
-Smart Play Cue é um playout de vídeo para palco, inspirado no Mitti/QLab mas com motor
+Smart Arena Pro é um playout de vídeo para palco, inspirado no Mitti/QLab mas com motor
 próprio de composição GPU. Filosofia: **simples de operar em tempo real**, fiável,
 instalador único `.exe`.
 
@@ -53,7 +53,7 @@ Funcionalidades principais:
 - **Projetos portáteis**: media dentro da pasta do show é guardada como caminho relativo
 - **Auto-backup rotativo** (5 cópias com timestamp) + indicador de projeto "sujo"
 - **Show mode (Ctrl+L)**: trava edições acidentais em live (sem context menus/drag/add media)
-- **Auto-load por argumento**: `SmartPlayCue.exe show.stageplayout.json [--output] [--autoplay] [--selftest]`
+- **Auto-load por argumento**: `SmartArenaPro.exe show.stageplayout.json [--output] [--autoplay] [--selftest]`
 - Controlo total via **OSC** (Bitfocus Companion / Stream Deck), com feedback HH/MM/SS configurável
 - Goto por cue (estilo Mitti: "no fim → salta para cue N")
 - Deteção do modo da saída (progressivo/interlaçado) na status bar
@@ -65,9 +65,9 @@ Funcionalidades principais:
 ## 2. Arquitetura técnica
 
 ```
-SmartCue.sln
-├── src/StagePlayout.Core      → modelos (Cue, Playlist, CueEnd), ProjectStore (JSON), OscUdp
-├── src/StagePlayout.App       → WPF app
+SmartArenaPro.sln
+├── src/SmartArenaPro.Core      → modelos (Cue, Playlist, CueEnd), ProjectStore (JSON), OscUdp
+├── src/SmartArenaPro.App       → WPF app
 │   ├── App.xaml.cs            → crash handlers (UI thread / AppDomain / tasks) + CrashLog
 │   ├── Video/
     │   ├── FFDecoder.cs        → decoder próprio FFmpeg (HW D3D11VA com device partilhado
@@ -92,7 +92,7 @@ SmartCue.sln
     ├── OutputWindow.xaml       → output fullscreen (compositor; Escape só com Ctrl+Shift)
     ├── MainWindow.xaml         → janela de controlo (dark blue, com preview PROGRAM)
     └── installer/setup.iss     → Inno Setup
-├── tests/StagePlayout.Tests   → xUnit (Playlist, ProjectStore, OscUdp)
+├── tests/SmartArenaPro.Tests   → xUnit (Playlist, ProjectStore, OscUdp)
 └── .github/workflows/ci.yml   → CI: build + testes em push/PR; publish em tags v*
 ```
 
@@ -180,9 +180,9 @@ SmartCue.sln
 ### Arranque automático (shows recorrentes)
 
 ```
-SmartPlayCue.exe "C:\shows\natal.stageplayout.json"
-SmartPlayCue.exe "C:\shows\natal.stageplayout.json" --output --autoplay
-SmartPlayCue.exe "C:\shows\natal.stageplayout.json" --selftest
+SmartArenaPro.exe "C:\shows\natal.stageplayout.json"
+SmartArenaPro.exe "C:\shows\natal.stageplayout.json" --output --autoplay
+SmartArenaPro.exe "C:\shows\natal.stageplayout.json" --selftest
 ```
 
 O projeto é carregado no arranque (playlist + presets de output + layers).
@@ -289,10 +289,10 @@ cada N minutos (`AutoBackupMinutes` em `shortcuts.json`) e mantém 5 cópias com
 .\run.ps1
 
 # testes do núcleo (Playlist, ProjectStore, OSC)
-dotnet test SmartCue.sln -c Release
+dotnet test SmartArenaPro.sln -c Release
 
 # produção: publish self-contained single-file + instalador Inno Setup
-.\publish.ps1     # -> publish\ + dist\SmartPlayCue-Setup-<versao>.exe
+.\publish.ps1     # -> publish\ + dist\SmartArenaPro-Setup-<versao>.exe
 
 # módulo Companion (tgz para instalação manual no Bitfocus Companion)
 npm pack          # em companion-module-smartplaycue\
@@ -365,7 +365,7 @@ Registo honesto dos bugs encontrados (para referência futura):
     *Lição: `SemaphoreSlim(3)` na extração de thumbnails.*
 19. **Zero testes automatizados**: regressões no núcleo (Playlist/ProjectStore/OSC)
     passavam despercebidas. *Lição: projeto xUnit em `tests/` — 22 testes no
-    núcleo, `dotnet test SmartCue.sln`.*
+    núcleo, `dotnet test SmartArenaPro.sln`.*
 20. **Race STOP→GO matava o cue novo (2.3.0)**: o slot em fade-out de um STOP
     continuava em `_closingSlots`; o GO seguinte reutilizava o slot e, ao fim do
     fade, o `FadeCompleted` dispunha o decoder NOVO no ar. Igual em layers

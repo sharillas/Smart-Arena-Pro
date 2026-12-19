@@ -5,10 +5,10 @@
 	"type": "module",
 	"manufacturer": "SmartChoice",
 	"product": [
-		"Smart Play Cue"
+		"Smart Arena Pro"
 	],
 	"shortname": "smartplaycue",
-	"description": "Controlo do Smart Play Cue (video playout para palco) via OSC",
+	"description": "Controlo do Smart Arena Pro (video playout para palco) via OSC",
 	"keywords": [
 		"video",
 		"playout",
@@ -18,12 +18,12 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/sharillas/SmartPlayCue.git"
+		"url": "git+https://github.com/sharillas/Smart-Cue.git"
 	},
 	"bugs": {
-		"url": "https://github.com/sharillas/SmartPlayCue/issues"
+		"url": "https://github.com/sharillas/Smart-Cue/issues"
 	},
-	"homepage": "https://github.com/sharillas/SmartPlayCue#readme",
+	"homepage": "https://github.com/sharillas/Smart-Cue#readme",
 	"engines": {
 		"node": "^22.20"
 	},

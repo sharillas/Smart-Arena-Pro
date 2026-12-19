@@ -1,5 +1,5 @@
 # ============================================================
-# StagePlayout - build de producao
+# SmartArenaPro - build de producao
 # 1) Publish self-contained single-file (.exe pronto, sem .NET necessario)
 # 2) Se o Inno Setup estiver instalado, gera o instalador em dist\
 # ============================================================
@@ -7,7 +7,7 @@ $dotnet = "C:\Program Files\dotnet\dotnet.exe"
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = "1"
 
 Write-Host "A publicar (self-contained, single-file)..." -ForegroundColor Cyan
-& $dotnet publish "$PSScriptRoot\src\StagePlayout.App" `
+& $dotnet publish "$PSScriptRoot\src\SmartArenaPro.App" `
     -c Release -r win-x64 --self-contained `
     -p:PublishSingleFile=true `
     -p:IncludeNativeLibrariesForSelfExtract=true `

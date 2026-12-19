@@ -21,10 +21,10 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Build
-        run: dotnet build SmartCue.sln -c Release
+        run: dotnet build SmartArenaPro.sln -c Release
 
       - name: Test
-        run: dotnet test SmartCue.sln -c Release --no-build
+        run: dotnet test SmartArenaPro.sln -c Release --no-build
 
   publish:
     name: Publish (tag only)
@@ -42,7 +42,7 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Publish (self-contained single-file)
-        run: dotnet publish src\StagePlayout.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+        run: dotnet publish src\SmartArenaPro.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 
       - name: Copy FFmpeg nativo
         shell: pwsh
@@ -52,7 +52,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path release-assets | Out-Null
-          Compress-Archive -Path publish\* -DestinationPath release-assets\SmartPlayCue-win64.zip -Force
+          Compress-Archive -Path publish\* -DestinationPath release-assets\SmartArenaPro-win64.zip -Force
 
       - name: Pack módulo Companion (compatível com o import)
         shell: pwsh
@@ -60,7 +60,7 @@ jobs:
         run: |
           ./build-pack.ps1
           $ver = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          Copy-Item "smartplaycue-$ver.tgz" "Companion-Module-Smart.Play.Cue-v$ver.tgz"
+          Copy-Item "smartplaycue-$ver.tgz" "Companion-Module-SmartArenaPro-v$ver.tgz"
 
       - name: Instalador Inno Setup (opcional)
         shell: pwsh
@@ -100,9 +100,9 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           files: |
-            release-assets/SmartPlayCue-win64.zip
-            dist/SmartPlayCue-Setup-*.exe
-            companion-module-smartplaycue/Companion-Module-Smart.Play.Cue-v*.tgz
+            release-assets/SmartArenaPro-win64.zip
+            dist/SmartArenaPro-Setup-*.exe
+            companion-module-smartplaycue/Companion-Module-SmartArenaPro-v*.tgz
           generate_release_notes: true
 
       - name: Limpar tgz duplicados (so fica o atual)
@@ -111,7 +111,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           $headers = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; "User-Agent" = "ci" }
-          $keep = (Get-ChildItem companion-module-smartplaycue -Filter "Companion-Module-Smart.Play.Cue-v*.tgz" | Select-Object -First 1).Name
+          $keep = (Get-ChildItem companion-module-smartplaycue -Filter "Companion-Module-SmartArenaPro-v*.tgz" | Select-Object -First 1).Name
           try {
             $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases/tags/$env:GITHUB_REF_NAME" -Headers $headers
             foreach ($a in $rel.assets) {

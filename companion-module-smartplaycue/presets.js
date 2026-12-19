@@ -1,7 +1,7 @@
 export function getPresets() {
 	return [
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'GO',
 			type: 'button',
 			style: {
@@ -14,7 +14,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Previous cue',
 			type: 'button',
 			style: {
@@ -27,7 +27,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Pause / resume',
 			type: 'button',
 			style: {
@@ -40,7 +40,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Play cue',
 			type: 'button',
 			style: {
@@ -53,7 +53,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Stop cue',
 			type: 'button',
 			style: {
@@ -66,7 +66,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Mute cue',
 			type: 'button',
 			style: {
@@ -79,7 +79,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Master mute',
 			type: 'button',
 			style: {
@@ -92,7 +92,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Layer 1 show/hide',
 			type: 'button',
 			style: {
@@ -105,7 +105,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Layer 2 show/hide',
 			type: 'button',
 			style: {
@@ -118,7 +118,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Layer 1 mute',
 			type: 'button',
 			style: {
@@ -131,7 +131,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Layer 2 mute',
 			type: 'button',
 			style: {
@@ -144,7 +144,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'Layer 1 blend',
 			type: 'button',
 			style: {
@@ -157,7 +157,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue',
+			category: 'Smart Arena Pro',
 			name: 'PANIC',
 			type: 'button',
 			style: {
@@ -170,7 +170,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue - Time',
+			category: 'Smart Arena Pro - Time',
 			name: 'Remaining time (HH:MM:SS)',
 			type: 'button',
 			style: {
@@ -186,7 +186,7 @@ export function getPresets() {
 			],
 		},
 		{
-			category: 'Smart Play Cue - Time',
+			category: 'Smart Arena Pro - Time',
 			name: 'Current cue',
 			type: 'button',
 			style: {
@@ -199,7 +199,7 @@ export function getPresets() {
 			feedbacks: [{ feedbackId: 'currentCue', options: {} }],
 		},
 		{
-			category: 'Smart Play Cue - Time',
+			category: 'Smart Arena Pro - Time',
 			name: 'Hours (HH)',
 			type: 'button',
 			style: {
@@ -212,7 +212,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue - Time',
+			category: 'Smart Arena Pro - Time',
 			name: 'Minutes (MM)',
 			type: 'button',
 			style: {
@@ -225,7 +225,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue - Time',
+			category: 'Smart Arena Pro - Time',
 			name: 'Seconds (SS)',
 			type: 'button',
 			style: {
@@ -238,7 +238,7 @@ export function getPresets() {
 			feedbacks: [],
 		},
 		{
-			category: 'Smart Play Cue - Time',
+			category: 'Smart Arena Pro - Time',
 			name: 'Status',
 			type: 'button',
 			style: {
