@@ -18,12 +18,12 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/sharillas/Smart-Cue.git"
+		"url": "git+https://github.com/sharillas/Smart-Arena-Pro.git"
 	},
 	"bugs": {
-		"url": "https://github.com/sharillas/Smart-Cue/issues"
+		"url": "https://github.com/sharillas/Smart-Arena-Pro/issues"
 	},
-	"homepage": "https://github.com/sharillas/Smart-Cue#readme",
+	"homepage": "https://github.com/sharillas/Smart-Arena-Pro#readme",
 	"engines": {
 		"node": "^22.20"
 	},

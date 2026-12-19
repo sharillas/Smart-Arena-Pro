@@ -8,9 +8,9 @@ Bitfocus Companion / Stream Deck (OSC).
 
 Windows native (.exe, no .NET install required). Developed by SmartChoice.
 
-Repositório: [sharillas/Smart-Cue](https://github.com/sharillas/Smart-Cue)
+Repositório: [sharillas/Smart-Arena-Pro](https://github.com/sharillas/Smart-Arena-Pro)
 
-[![CI](https://github.com/sharillas/Smart-Cue/actions/workflows/ci.yml/badge.svg)](https://github.com/sharillas/Smart-Cue/actions/workflows/ci.yml)
+[![CI](https://github.com/sharillas/Smart-Arena-Pro/actions/workflows/ci.yml/badge.svg)](https://github.com/sharillas/Smart-Arena-Pro/actions/workflows/ci.yml)
 ![Version](https://img.shields.io/badge/version-2.7.0-2BC48A)
 ![.NET](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?logo=windows&logoColor=white)

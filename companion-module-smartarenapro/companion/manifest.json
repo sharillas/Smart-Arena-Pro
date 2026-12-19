@@ -7,8 +7,8 @@
 	"description": "Controlo do Smart Arena Pro (video playout para palco) via OSC",
 	"version": "0.0.0",
 	"license": "MIT",
-	"repository": "git+https://github.com/sharillas/Smart-Cue.git",
-	"bugs": "https://github.com/sharillas/Smart-Cue/issues",
+	"repository": "git+https://github.com/sharillas/Smart-Arena-Pro.git",
+	"bugs": "https://github.com/sharillas/Smart-Arena-Pro/issues",
 	"maintainers": [
 		{
 			"name": "Nelson Teixeira"
