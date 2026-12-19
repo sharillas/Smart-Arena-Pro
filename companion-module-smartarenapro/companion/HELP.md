@@ -1,5 +1,7 @@
 # Smart Arena Pro
 
+![Smart Arena Pro](logo.png)
+
 Controlo do **Smart Arena Pro** (video playout para palco) via OSC.
 
 ## Configuração

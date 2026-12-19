@@ -68,7 +68,7 @@ Add-Pkg "@companion-module/base" $pkg.dependencies.'@companion-module/base'
 $manifestPath = Join-Path $stage "package\companion\manifest.json"
 $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
 $manifest.version = $pkg.version
-$manifest.name = "Smartchoice: Smart Arena Pro.v$($pkg.version) [ by Nelson Teixeira ]"
+$manifest.name = "Smart Arena Pro v$($pkg.version) [ by Nelson Teixeira ]"
 [System.IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 10))
 
 Push-Location $stage

@@ -203,7 +203,7 @@ export function getPresets() {
 			name: 'Hours (HH)',
 			type: 'button',
 			style: {
-				text: 'HH\\n$(smartcue:hh)',
+				text: 'HH\\n$(smartarenapro:hh)',
 				size: 'auto',
 				color: 0xffffff,
 				bgcolor: 0x222222,
@@ -216,7 +216,7 @@ export function getPresets() {
 			name: 'Minutes (MM)',
 			type: 'button',
 			style: {
-				text: 'MM\\n$(smartcue:mm)',
+				text: 'MM\\n$(smartarenapro:mm)',
 				size: 'auto',
 				color: 0xffffff,
 				bgcolor: 0x222222,
@@ -229,7 +229,7 @@ export function getPresets() {
 			name: 'Seconds (SS)',
 			type: 'button',
 			style: {
-				text: 'SS\\n$(smartcue:ss)',
+				text: 'SS\\n$(smartarenapro:ss)',
 				size: 'auto',
 				color: 0xffffff,
 				bgcolor: 0x222222,
@@ -242,7 +242,7 @@ export function getPresets() {
 			name: 'Status',
 			type: 'button',
 			style: {
-				text: '$(smartcue:status)',
+				text: '$(smartarenapro:status)',
 				size: 'auto',
 				color: 0xffffff,
 				bgcolor: 0x000000,

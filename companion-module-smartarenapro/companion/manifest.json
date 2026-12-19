@@ -2,7 +2,7 @@
 	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
 	"type": "connection",
 	"id": "smartarenapro",
-	"name": "Smartchoice: Smart Arena Pro.v2.6.2 [ by Nelson Teixeira ]",
+	"name": "Smart Arena Pro v2.7.0 [ by Nelson Teixeira ]",
 	"shortname": "smartarenapro",
 	"description": "Controlo do Smart Arena Pro (video playout para palco) via OSC",
 	"version": "0.0.0",

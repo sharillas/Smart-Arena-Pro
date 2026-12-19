@@ -1,5 +1,7 @@
 # companion-module-smartarenapro
 
+<img src="companion/logo.png" alt="Smart Arena Pro" width="128" />
+
 Módulo oficial do **Smart Arena Pro** para Bitfocus Companion / Stream Deck (OSC).
 
 ## Estrutura
@@ -13,8 +15,12 @@ Módulo oficial do **Smart Arena Pro** para Bitfocus Companion / Stream Deck (OS
 
 ```bash
 npm install
-npm pack                    # gera smartarenapro-<versao>.tgz
+npm run check               # valida o modulo contra o Companion
+powershell -File build-pack.ps1   # gera Companion-Module-SmartArenaPro-<versao>.tgz (importavel no Companion)
 ```
+
+O `build-pack.ps1` é obrigatório para o `.tgz`: o `npm pack` não inclui a entrada
+de diretório `package/` que o Companion exige no import.
 
 No Companion: definir o "Developer modules path" para a pasta que contém este
 módulo e (re)iniciar as ligações.
